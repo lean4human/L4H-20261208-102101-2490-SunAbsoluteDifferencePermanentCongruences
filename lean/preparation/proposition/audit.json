@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first eligible p is 3. Primality excludes 0 and 1, and oddness excludes 2.",
+      "clause": "odd-prime",
+      "conclusion": "The common hypotheses precede the conjunction and restrict both congruences equally.",
+      "definitions": "Nat.Prime p is primality in ℕ and Odd p is natural-number oddness.",
+      "dependencies": "Sun, Conjecture 4.2(i), opening phrase on p. 25. Mathlib primality and oddness.",
+      "hypotheses": "Both prime and odd are required. Every positive odd prime in the source has exactly one representation in ℕ.",
+      "nonvacuity": "The natural number 3 satisfies both predicates, so the implication has admissible inputs.",
+      "quantifiers": "One universally quantified natural number p serves both conclusions.",
+      "scope_and_credit": "Sun’s entire odd-prime range is used in both (4.3) and (4.4).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For p=3, the entry at source row 1 and column 3 is 2 at shift 0 and 1 at shift 1.",
+      "clause": "integer-matrix-entries",
+      "conclusion": "Shift 0 gives the entries of (4.3), and shift 1 gives the entries of (4.4).",
+      "definitions": "The bijection j ↦ j.val+1 realizes exactly the labels from 1 to p. The signed difference and shift are evaluated in ℤ before taking absolute value.",
+      "dependencies": "Sun, p. 25, the left-hand sides of (4.3) and (4.4). Mathlib Matrix, Fin and integer absolute value.",
+      "hypotheses": "For every eligible p the two Fin p index sets describe square p×p matrices.",
+      "nonvacuity": "At every eligible p both index sets contain p labels. Zero entries on the unshifted diagonal and shifted superdiagonal are included.",
+      "quantifiers": "Every pair of row and column indices is in Fin p. The two applications use s=0 and s=1.",
+      "scope_and_credit": "Sun specifies these two matrices. The helper’s integer shift is instantiated only at 0 and 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All six permutations contribute their products to the definition at p=3, including products with zero entries.",
+      "clause": "permanent",
+      "conclusion": "Each permutation contributes with coefficient +1, yielding the integer permanent used in the source.",
+      "definitions": "Sun multiplies A(j,σ(j)) by row. Mathlib multiplies A(σ(i),i) by column. Replacing σ by σ⁻¹ and reindexing the product gives Sun’s expression.",
+      "dependencies": "Sun §1 p. 1 and Mathlib.LinearAlgebra.Matrix.Permanent, definition Matrix.permanent.",
+      "hypotheses": "The same finite type indexes both axes, and integer multiplication is commutative.",
+      "nonvacuity": "The identity belongs to the finite permutation group for every p.",
+      "quantifiers": "The sum ranges over every permutation of Fin p, with all p indices in each product.",
+      "scope_and_credit": "The source definition of the permanent applies to both displayed matrices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For p=3, the unshifted permanent is 4 and 2·4+1=9.",
+      "clause": "equation-4-3",
+      "conclusion": "The congruence 2 per(A₀) ≡ −1 is equivalent to p dividing 2 per(A₀)+1.",
+      "definitions": "Integer divisibility by p is equivalent to reduction to 0 modulo p. The fraction −1/2 means the negative of the inverse of 2.",
+      "dependencies": "Sun v7 equation (4.3). Integer reduction modulo p and invertibility of 2.",
+      "hypotheses": "Oddness makes 2 a unit modulo p, so clearing the denominator is reversible.",
+      "nonvacuity": "The case p=3 directly satisfies the indicated sign convention and divisor.",
+      "quantifiers": "The first divisibility is asserted for the common arbitrary odd prime p.",
+      "scope_and_credit": "Sun proposed the unshifted congruence. The fixed TrureTuring theorem proves this conjunct for all odd primes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For p=3, the shifted permanent is 8 and 2·8−1=15.",
+      "clause": "equation-4-4",
+      "conclusion": "The congruence 2 per(A₁) ≡ 1 is equivalent to p dividing 2 per(A₁)−1.",
+      "definitions": "Integer divisibility by p is equivalent to reduction to 0 modulo p. The fraction 1/2 means the inverse of 2.",
+      "dependencies": "Sun v7 equation (4.4). Integer reduction modulo p and invertibility of 2.",
+      "hypotheses": "Oddness makes the denominator invertible. The first and second conjuncts share the identical domain.",
+      "nonvacuity": "At p=3 the shifted matrix has diagonal entries 1 and the residue agrees with equation (4.4).",
+      "quantifiers": "The second divisibility is asserted for the same arbitrary odd prime p.",
+      "scope_and_credit": "Sun proposed the shifted congruence. The fixed TrureTuring theorem also proves this conjunct for all odd primes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "889e2639871431b18c764253b025996334f2df6c8000811d48bd951e5ff1947d",
+  "repository": "lean4human/L4H-20261208-102101-2490-SunAbsoluteDifferencePermanentCongruences",
+  "reviewer_operation": "site-review-A7tmZiynDjwG6XsuqN2hIdkelG8mTJc7j-N3XexfLC4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript displays both v7 congruences and the full odd-prime range. The one-based integer labels, two shifts and permutation permanent match the source. The signs after multiplying by the invertible denominator 2 give precisely +1 in the first divisibility and −1 in the second. A cyclic column permutation sends columns 1 through p−1 to columns 2 through p in both matrix descriptions. The new first column of the unshifted matrix consists of p−j, whose negative is j modulo p, the first column of the shifted matrix. Column permutation preserves the permanent and every product uses that column once, so the two source congruences are equivalent. The target keeps both clauses. Sun’s separate reciprocal-sum statement modulo p² begins in part (ii). The fixed v7 source proposes the two statements and reports a bounded check.",
+  "source_digest": "0110ada9bfa252ebea5056865e8df51fd21fa261e6170f50435b64fb98d81e91",
+  "target_id": "proposition"
+}
