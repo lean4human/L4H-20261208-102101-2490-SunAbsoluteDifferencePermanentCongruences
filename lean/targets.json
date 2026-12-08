@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-102101-2490-SunAbsoluteDifferencePermanentCongruences",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every odd prime $p$, do both congruences hold?\n\n$$\n\\operatorname{per}(A_0)\\equiv-\\frac{1}{2}\\pmod p\n\\qquad\\text{and}\\qquad\n\\operatorname{per}(A_1)\\equiv\\frac{1}{2}\\pmod p.\n$$",
+          "title": "Sun’s Conjecture 4.2(i) on Absolute-Difference Permanent Congruences",
+          "value": "These congruences specify the residue of the permanent of an absolute-difference matrix at every odd prime order. Moving the last column to the front and negating it modulo the prime relates the two residues."
+        },
+        "zh": {
+          "statement": "对每个奇素数 $p$，以下两个同余式是否都成立？\n\n$$\n\\operatorname{per}(A_0)\\equiv-\\frac{1}{2}\\pmod p\n\\qquad\\text{且}\\qquad\n\\operatorname{per}(A_1)\\equiv\\frac{1}{2}\\pmod p.\n$$",
+          "title": "Sun 猜想 4.2(i) 的绝对差矩阵积和式同余",
+          "value": "这两个同余式给出了绝对差矩阵在每个奇素数阶时的积和式余数。把末列移到首位并在模该素数的意义下取负，可以把两个余数联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "arXiv:2108.07723v7, §4, p. 25, Conjecture 4.2(i), equations (4.3) and (4.4).",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun posed both congruences in Conjecture 4.2(i) and reported a check for odd primes up to 23 in Remark 4.2. TrureTuring’s cited Lean theorem proves both congruences for every odd prime using an alternating-sign reduction to the prime-order circulant permanent congruence of Brualdi and Newman.",
+        "revision": "de7fb33856770a656bd7f7903609e955317483e6",
+        "sha256": "0110ada9bfa252ebea5056865e8df51fd21fa261e6170f50435b64fb98d81e91"
+      },
+      "state": "preparing",
+      "target_digest": "cb1bcd320de8420105735a3ca99c2cef7af94dd0bd1ffd9781dc580327b81f33"
+    }
+  }
 }
