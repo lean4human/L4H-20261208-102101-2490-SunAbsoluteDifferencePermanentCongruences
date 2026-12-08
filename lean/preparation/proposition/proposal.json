@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every odd prime $p$, do both congruences hold?",
+      "id": "odd-prime",
+      "lean_fragment": "∀ p : ℕ, Nat.Prime p → Odd p →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A_s=\\bigl[|j-k+s|\\bigr]_{1\\le j,k\\le p}.",
+      "id": "integer-matrix-entries",
+      "lean_fragment": "def sunAbsoluteDifferenceMatrix (p : ℕ) (s : ℤ) : Matrix (Fin p) (Fin p) ℤ :=\n  fun j k => |((j.val : ℤ) + 1) - ((k.val : ℤ) + 1) + s|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\operatorname{per}(A)=\\sum_{\\sigma\\in S_p}\\prod_{j=1}^p A_{j,\\sigma(j)}$, where $S_p$ is the set of permutations of $\\{1,\\ldots,p\\}$.",
+      "id": "permanent",
+      "lean_fragment": "Matrix.permanent",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{per}(A_0)\\equiv-\\frac{1}{2}\\pmod p",
+      "id": "equation-4-3",
+      "lean_fragment": "((p : ℤ) ∣ 2 * Matrix.permanent (sunAbsoluteDifferenceMatrix p 0) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{per}(A_1)\\equiv\\frac{1}{2}\\pmod p.",
+      "id": "equation-4-4",
+      "lean_fragment": "((p : ℤ) ∣ 2 * Matrix.permanent (sunAbsoluteDifferenceMatrix p 1) - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-de7fb33856770a656bd7f7903609e955317483e6",
+  "reading": {
+    "en": {
+      "contribution": "The two shifts share one parameter and their residues are negatives of each other. Moving the unshifted matrix’s last column to the front and negating that column modulo p explains the relation.",
+      "credit": "Zhi-Wei Sun proposed the congruences. The unshifted formula appears in arXiv:2108.07723v3, and v6 prints both formulas. The frozen source is v7, dated 6 June 2022. It reports checks through p=23. The pinned TrureTuring theorem proves the full pair via a reduction to the prime-order circulant congruence of Brualdi and Newman.",
+      "motivation": "Sun asks for the permanent residues of two integer absolute-difference matrices at every odd prime order.",
+      "statement": "For every odd prime $p$, do both congruences hold?\n\n$$\n\\operatorname{per}(A_0)\\equiv-\\frac{1}{2}\\pmod p\n\\qquad\\text{and}\\qquad\n\\operatorname{per}(A_1)\\equiv\\frac{1}{2}\\pmod p.\n$$",
+      "title": "Sun’s Conjecture 4.2(i) on Absolute-Difference Permanent Congruences"
+    },
+    "zh": {
+      "contribution": "两式共用同一个奇素数，且余数互为相反数。把未平移矩阵的末列移至首列，并在模 p 下对首列取负，即可得到该关系。",
+      "credit": "两式由孙智伟提出。arXiv:2108.07723v3 已载未平移的公式，v6 同时列出两式。冻结稿采用 2022 年 6 月 6 日的 v7，该版报告了截至 p=23 的奇素数检验。固定版本的 TrureTuring 定理经由 Brualdi 与 Newman 的素数阶循环矩阵同余证明了完整的两式。",
+      "motivation": "孙智伟询问每个奇素数阶下两个整系数绝对差矩阵的积和式余数。",
+      "statement": "对每个奇素数 $p$，以下两个同余式是否都成立？\n\n$$\n\\operatorname{per}(A_0)\\equiv-\\frac{1}{2}\\pmod p\n\\qquad\\text{且}\\qquad\n\\operatorname{per}(A_1)\\equiv\\frac{1}{2}\\pmod p.\n$$",
+      "title": "Sun 猜想 4.2(i) 的绝对差矩阵积和式同余"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-102101-2490-SunAbsoluteDifferencePermanentCongruences",
+  "review_scope": {
+    "boundary_cases": "The first admissible prime is 3. The two 3×3 permanents are 4 and 8, giving cleared integers 9 and 15. The prime 2 is excluded by oddness.",
+    "correspondence": {
+      "conclusion": "Both permanent residues hold at each odd prime. Equations (4.3) and (4.4) are the conjunction of integer divisibilities with cleared denominators.",
+      "correspondence": "The bijection from Fin p to {1,…,p} sends j to j.val+1. Casting to ℤ before subtraction preserves the signed differences before taking absolute values. Inversion of permutations reindexes Mathlib’s column-indexed product to Sun’s row-indexed product.",
+      "definitions": "The matrices have integer entries |j−k+s| on the one-based labels 1 through p for shifts s=0 and s=1. The permanent is the permutation sum on p. The fractions use 2 inverse modulo p.",
+      "hypotheses": "The common parameter p is an arbitrary odd prime. Lean expresses this with p : ℕ, Nat.Prime p and Odd p.",
+      "reviewer": "site-review-A7tmZiynDjwG6XsuqN2hIdkelG8mTJc7j-N3XexfLC4",
+      "scope": "The target contains the two assertions grouped in v7 part (i) at their full original range. Part (ii) concerns a different reciprocal sum modulo p². The other normalization congruences in 4.6(i) and 4.7(i) concern odd composite orders.",
+      "source_statement": "Sun, Arithmetic properties of some permanents, arXiv:2108.07723v7, §4, p. 25, Conjecture 4.2(i), equations (4.3) and (4.4)."
+    },
+    "dependencies": "Sun §1 p. 1 for the permanent and §4 p. 25 for the hypotheses and both conclusions. Mathlib provides matrix permanents. Brualdi and Newman’s Theorem 3.2 supplies the classical prime-order circulant ingredient used in the later TrureTuring proof.",
+    "domains": "Natural primes, finite index types and permutations, integer entries and integer divisibility. Reduction to ℤ/pℤ turns the divisibilities into the source congruences.",
+    "nonvacuity": "The prime 3 and both matrices satisfy the domain conditions. Each finite permutation group contains the identity. There are no further restrictions on the odd prime.",
+    "preparer": "site-publication-de7fb33856770a656bd7f7903609e955317483e6",
+    "reviewer": "site-review-A7tmZiynDjwG6XsuqN2hIdkelG8mTJc7j-N3XexfLC4",
+    "source_sha256": "0110ada9bfa252ebea5056865e8df51fd21fa261e6170f50435b64fb98d81e91",
+    "target_digest": "cb1bcd320de8420105735a3ca99c2cef7af94dd0bd1ffd9781dc580327b81f33"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "arXiv:2108.07723v7, §4, p. 25, Conjecture 4.2(i), equations (4.3) and (4.4).",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun posed both congruences in Conjecture 4.2(i) and reported a check for odd primes up to 23 in Remark 4.2. TrureTuring’s cited Lean theorem proves both congruences for every odd prime using an alternating-sign reduction to the prime-order circulant permanent congruence of Brualdi and Newman.",
+    "revision": "de7fb33856770a656bd7f7903609e955317483e6",
+    "sha256": "0110ada9bfa252ebea5056865e8df51fd21fa261e6170f50435b64fb98d81e91"
+  },
+  "source_digest": "0110ada9bfa252ebea5056865e8df51fd21fa261e6170f50435b64fb98d81e91",
+  "sources": {
+    "README.md": {
+      "sha256": "0110ada9bfa252ebea5056865e8df51fd21fa261e6170f50435b64fb98d81e91"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.LinearAlgebra.Matrix.Permanent\n\n/-- Lean indices `j` and `k` carry the paper's labels `j.val + 1` and `k.val + 1`. -/\ndef sunAbsoluteDifferenceMatrix (p : ℕ) (s : ℤ) : Matrix (Fin p) (Fin p) ℤ :=\n  fun j k => |((j.val : ℤ) + 1) - ((k.val : ℤ) + 1) + s|\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, Nat.Prime p → Odd p →\n    ((p : ℤ) ∣ 2 * Matrix.permanent (sunAbsoluteDifferenceMatrix p 0) + 1) ∧\n    ((p : ℤ) ∣ 2 * Matrix.permanent (sunAbsoluteDifferenceMatrix p 1) - 1)\n",
+    "state": "preparing",
+    "target_digest": "cb1bcd320de8420105735a3ca99c2cef7af94dd0bd1ffd9781dc580327b81f33"
+  },
+  "target_id": "proposition"
+}
